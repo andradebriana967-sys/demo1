@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <title>?? � ?????</title>
+  <rect width="32" height="32" fill="#e0f2fe"/>
+  <!-- ?? + ??? -->
+  <g fill="#1e293b">
+    <rect x="5" y="3" width="22" height="5"/>
+    <rect x="4" y="8" width="24" height="3"/>
+    <rect x="4" y="11" width="7" height="9"/>
+    <rect x="21" y="11" width="7" height="9"/>
+    <rect x="8" y="11" width="16" height="2"/>
+  </g>
+  <!-- ? -->
+  <g fill="#fcd9c4">
+    <rect x="9" y="13" width="14" height="11"/>
+    <rect x="7" y="15" width="2" height="7"/>
+    <rect x="23" y="15" width="2" height="7"/>
+  </g>
+  <!-- ????????? -->
+  <g fill="#0f172a">
+    <rect x="9" y="17" width="7" height="1"/>
+    <rect x="16" y="17" width="7" height="1"/>
+    <rect x="9" y="18" width="1" height="3"/>
+    <rect x="15" y="18" width="2" height="3"/>
+    <rect x="22" y="18" width="1" height="3"/>
+    <rect x="9" y="21" width="7" height="1"/>
+    <rect x="16" y="21" width="7" height="1"/>
+  </g>
+  <!-- ?? -->
+  <rect x="11" y="19" width="2" height="1" fill="#0f172a"/>
+  <rect x="19" y="19" width="2" height="1" fill="#0f172a"/>
+  <!-- ?? -->
+  <rect x="8" y="21" width="2" height="1" fill="#fb7185"/>
+  <rect x="22" y="21" width="2" height="1" fill="#fb7185"/>
+  <!-- ? -->
+  <rect x="14" y="24" width="4" height="1" fill="#be123c"/>
+</svg>

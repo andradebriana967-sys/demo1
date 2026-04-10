@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>橙皮 · 数字分身主页</title>
+    <!-- 引入 Tailwind CSS (用来实现精美的排版和颜色) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 FontAwesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入好看的英文字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #fbfdff; /* 极其微弱的浅蓝色背景 */
+        }
+        /* 自定义滚动条让聊天框更好看 */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+    <style>
+        /* 隐藏滚动条但保留滚动功能 */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* ========================================== */
+        /* 🎨 相册主题魔法：默认黑屏 vs 可爱笔记本 */
+        /* ========================================== */
+        
+        /* 1. 默认黑色主题 */
+        .theme-default { background-color: rgba(0, 0, 0, 0.95); }
+        .theme-default .modal-text { color: white; }
+        .theme-default .close-btn { color: rgba(255, 255, 255, 0.7); background-color: rgba(255, 255, 255, 0.1); }
+        .theme-default .close-btn:hover { color: white; background-color: rgba(255, 255, 255, 0.2); }
+        .theme-default .hint-text { color: rgba(255, 255, 255, 0.5); }
+
+        /* 2. 拼豆专属主题 (粉色笔记本) */
+        .theme-pindou {
+            background-color: #fce7f3; /* 边缘填充浅粉色，与笔记本更搭 */
+            background-image: url('./img/img/notebook-bg.jpg'); /* 你的套娃文件夹路径 */
+            background-size: contain; /* 关键修改：让笔记本完整显示，不会被过度放大裁切 */
+            background-repeat: no-repeat; /* 确保图片不会平铺重复 */
+            background-position: center;
+        }
+        .theme-pindou .modal-text { color: #334155; } /* 背景变浅了，字要变成深色 */
+        .theme-pindou .close-btn { color: #475569; background-color: rgba(0, 0, 0, 0.05); border: 1px solid rgba(0,0,0,0.1); }
+        .theme-pindou .close-btn:hover { color: #0f172a; background-color: rgba(0, 0, 0, 0.1); }
+        .theme-pindou .hint-text { color: #64748b; font-weight: 600; }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 px-4 sm:px-6 md:px-10 lg:px-14 xl:px-20 py-4 md:py-10 lg:py-16">
+
+    <!-- 左栏：名字～邮箱整块；右栏：聊天同高拉伸，顶对齐名字、底对齐邮箱行 -->
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-x-14 xl:gap-x-16 lg:items-stretch">
+
+        <div class="lg:col-span-6 flex flex-col gap-12 mt-6">
+            <!-- 头像 + 名字 / 介绍 -->
+            <div class="flex flex-col sm:flex-row gap-8 sm:gap-10 lg:gap-12 xl:gap-14 items-start">
+                <div class="relative inline-block shrink-0">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#e0f2fe] text-[#0ea5e9] text-xs font-extrabold px-4 py-1.5 rounded-full flex items-center gap-1.5 border border-[#bae6fd] shadow-sm whitespace-nowrap z-10">
+                        <i class="fas fa-star"></i> 橙皮 · 数字分身
+                    </div>
+                    <img src="avatar-pixel.png" alt="橙皮的像素风头像" width="176" height="176" class="w-36 h-36 md:w-44 md:h-44 rounded-full object-cover border-[6px] border-white shadow-xl relative z-0 bg-white">
+                    <a href="#contact" class="absolute bottom-2 right-2 bg-white text-[#0ea5e9] w-10 h-10 flex items-center justify-center rounded-full shadow-lg border border-slate-100 z-10 hover:bg-[#f0f9ff] transition-colors" aria-label="查看联系方式" title="联系方式">
+                        <i class="fas fa-globe text-lg" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="min-w-0 flex-1 sm:pt-1">
+                    <h1 class="text-4xl md:text-5xl lg:text-[56px] font-extrabold text-slate-900 mt-0 tracking-tight">
+                        橙皮
+                    </h1>
+                    <h2 class="text-xl md:text-2xl text-[#0ea5e9] font-bold mt-5 leading-relaxed">
+                        一个刚开始学习 AI 的 ISFP 女生
+                    </h2>
+                    <div class="text-sm md:text-base text-slate-500 mt-3">
+                        <p>星座：双鱼座♓️</p>
+                        <p>生日：2002.02.02</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#f8fafc] border border-slate-100 rounded-[2rem] p-6 md:p-8 shadow-sm">
+                <div class="text-center">
+                    <h3 class="text-[#075985] font-extrabold text-2xl md:text-[30px] tracking-tight">我的爱好</h3>
+                    <p class="text-slate-500 text-sm mt-2">生活因兴趣而精彩</p>
+                </div>
+                <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm">
+                        <h4 class="text-[#075985] font-bold text-xl mb-3 tracking-tight">逛公园🏃‍♀️</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="openGallery('清晖园')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">清晖园</button>
+                            <button onclick="openGallery('越秀公园')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">越秀公园</button>
+                            <button onclick="openGallery('麓湖公园')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">麓湖公园</button>
+                            <button onclick="openGallery('海珠湖湿地公园')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">海珠湖湿地公园</button>
+                            <button onclick="openGallery('云台花园')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">云台花园</button>
+                            <button onclick="openGallery('东山湖公园')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">东山湖公园</button>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm">
+                        <h4 class="text-[#075985] font-bold text-xl mb-3 tracking-tight">拼豆🧩</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <!-- 给拼豆的按钮都加上了 'pindou' 这个秘密暗号 -->
+                            <button onclick="openGallery('鬼灭之刃', 'pindou')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">鬼灭之刃</button>
+                            <button onclick="openGallery('怪奇物语', 'pindou')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">怪奇物语</button>
+                            <button onclick="openGallery('三丽鸥雪糕', 'pindou')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">三丽鸥雪糕</button>
+                            <button onclick="openGallery('孙恩盛', 'pindou')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">孙恩盛</button>
+                            <button onclick="openGallery('其他', 'pindou')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">其他</button>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm">
+                        <h4 class="text-[#075985] font-bold text-xl mb-3 tracking-tight">健身💪</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="openGallery('胸')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">胸</button>
+                            <button onclick="openGallery('背')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">背</button>
+                            <button onclick="openGallery('腿')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">腿</button>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm">
+                        <h4 class="text-[#075985] font-bold text-xl mb-3 tracking-tight">做饭🍚</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="openGallery('牛肉')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">牛肉</button>
+                            <button onclick="openGallery('猪肉')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">猪肉</button>
+                            <button onclick="openGallery('鱼')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">鱼</button>
+                            <button onclick="openGallery('鸡肉')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">鸡肉</button>
+                            <button onclick="openGallery('蔬菜')" class="bg-[#f0f9ff] text-[#0369a1] px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-[#e0f2fe] cursor-pointer">蔬菜</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="contact" class="mt-10 pt-8 border-t border-slate-200">
+                <h3 class="text-slate-800 font-bold text-base flex items-center gap-2 mb-4">
+                    <i class="fas fa-link text-[#0ea5e9]" aria-hidden="true"></i> 联系方式
+                </h3>
+                <div class="flex flex-col gap-3 text-[15px] text-[#0369a1] font-semibold">
+                    <span class="inline-flex items-center gap-2">
+                        <i class="fab fa-weixin" aria-hidden="true"></i> 微信 15622631113
+                    </span>
+                    <span class="inline-flex items-center gap-2">
+                        <i class="fas fa-envelope" aria-hidden="true"></i> 邮箱 chunpinghuang1@outlook.com
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col mt-6 min-h-[28rem] lg:min-h-0 lg:h-full lg:pr-0 xl:pr-1">
+            <!-- 聊天框主体：与左栏等高，消息区自适应撑满 -->
+            <div class="bg-white rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 flex flex-col flex-1 min-h-0 overflow-hidden relative">
+                
+                <!-- 聊天框头部 -->
+                <div class="bg-gradient-to-r from-[#f0f9ff] to-white p-5 flex items-center gap-3 border-b border-slate-100/60">
+                    <div class="bg-[#e0f2fe] p-2 rounded-xl text-[#0ea5e9]">
+                        <i class="fas fa-robot text-xl"></i>
+                    </div>
+                    <span class="text-[#0ea5e9] font-extrabold text-lg tracking-wide">数字分身聊天</span>
+                </div>
+
+                <!-- 消息展示区 -->
+                <div id="chat-messages" class="flex-1 p-6 overflow-y-auto flex flex-col gap-6">
+                    
+                    <!-- 默认机器人欢迎语 -->
+                    <div class="flex gap-4 max-w-[90%]">
+                        <img src="avatar-pixel.png" alt="" width="40" height="40" class="w-10 h-10 rounded-full object-cover shadow-sm flex-shrink-0 border border-slate-100 bg-white">
+                        <div class="bg-[#f8fafc] text-slate-700 p-4 rounded-2xl rounded-tl-none text-[15px] leading-relaxed shadow-sm">
+                            嗨，我是替橙皮回消息的小分身～最近在忙啥、之后想往哪走，或者这个页面是做啥的，随便问一句就行。
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 底部输入区 -->
+                <div class="p-5 bg-white border-t border-slate-50 relative z-10 shadow-[0_-10px_20px_rgba(0,0,0,0.02)]">
+                    
+                    <!-- 快捷提问 -->
+                    <div class="flex flex-col sm:flex-row flex-wrap gap-2 mb-4">
+                        <button type="button" onclick="sendPresetMessage('你现在在做什么？')" class="text-left border border-slate-200 text-slate-700 rounded-2xl px-4 py-2.5 text-[13px] font-medium leading-snug hover:bg-[#f0f9ff] hover:text-[#0ea5e9] hover:border-[#bae6fd] transition-all">
+                            你现在在做什么？
+                        </button>
+                        <button type="button" onclick="sendPresetMessage('你以后打算做什么？')" class="text-left border border-slate-200 text-slate-700 rounded-2xl px-4 py-2.5 text-[13px] font-medium leading-snug hover:bg-[#f0f9ff] hover:text-[#0ea5e9] hover:border-[#bae6fd] transition-all">
+                            你以后打算做什么？
+                        </button>
+                        <button type="button" onclick="sendPresetMessage('这个主页怎么弄的有什么用？')" class="text-left border border-slate-200 text-slate-700 rounded-2xl px-4 py-2.5 text-[13px] font-medium leading-snug hover:bg-[#f0f9ff] hover:text-[#0ea5e9] hover:border-[#bae6fd] transition-all">
+                            这个主页怎么弄的有什么用？
+                        </button>
+                    </div>
+
+                    <!-- 输入框和发送按钮 -->
+                    <div class="flex gap-3 items-center">
+                        <input type="text" id="chat-input" placeholder="例如：你现在在做什么？" class="flex-1 bg-[#f8fafc] border border-slate-200 rounded-full px-6 py-3.5 focus:outline-none focus:border-[#0ea5e9] focus:ring-2 focus:ring-[#e0f2fe] text-[15px] transition-all" onkeypress="handleEnter(event)">
+                        <button id="send-btn" onclick="handleSend()" class="bg-[#7dd3fc] hover:bg-[#38bdf8] text-white w-12 h-12 rounded-full flex items-center justify-center transition-all shadow-md transform hover:scale-105 active:scale-95 flex-shrink-0">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部版权文字 -->
+            <div class="text-center mt-6 text-[13px] text-slate-400 font-medium italic">
+                Built with <span class="text-red-400">❤️</span> by 橙皮的数字分身
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- 下面就是我们新加的：隐藏的大屏幕和链接照片的大脑 -->
+    <!-- ============================================== -->
+
+    <!-- 照片画廊弹窗 (移除了固定的背景和文字颜色，交由 CSS 主题接管) -->
+    <div id="galleryModal" class="fixed inset-0 z-50 hidden flex-col transition-opacity duration-300 opacity-0 theme-default">
+        <div class="flex justify-between items-center p-6 shrink-0">
+            <h3 id="galleryTitle" class="text-2xl font-bold tracking-wider modal-text">地点名称</h3>
+            <button onclick="closeGallery()" class="rounded-full p-2 transition-all close-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <div class="flex-1 w-full flex items-center overflow-hidden pb-10">
+            <div id="imageContainer" class="flex gap-6 px-8 md:px-20 overflow-x-auto no-scrollbar snap-x snap-mandatory h-full items-center w-full">
+                <!-- 图片会放在这里 -->
+            </div>
+        </div>
+        <div class="text-center text-sm pb-6 shrink-0 hint-text">
+            左右滑动或滚动查看更多照片
+        </div>
+    </div>
+
+    <!-- 所有的功能代码：包括你的聊天和我们的相册 -->
+    <script>
+        // 🌟🌟🌟【连线游戏区】🌟🌟🌟
+        const photoData = {
+            '清晖园': [
+                './img/img/qinghuiyuan1.jpg',
+                './img/img/qinghuiyuan2.jpg',
+                './img/img/qinghuiyuan3.jpg',
+                './img/img/qinghuiyuan4.jpg'
+            ],
+            '越秀公园': [ './img/img/yuexiu1.jpg',
+                './img/img/yuexiu2.jpg',
+                './img/img/yuexiu3.jpg'],
+            '麓湖公园': ['./img/img/luhu1.jpg',
+                './img/img/luhu2.jpg',
+                './img/img/luhu3.jpg'],
+            '海珠湖湿地公园': ['./img/img/haizhu1.jpg',
+                './img/img/haizhu2.jpg',
+                './img/img/haizhu3.jpg',
+                './img/img/haizhu4.jpg'],
+            '云台花园': ['./img/img/yuntai1.jpg',
+                './img/img/yuntai2.jpg',
+                './img/img/yuntai3.jpg',
+                './img/img/yuntai4.jpg'],
+            '东山湖公园': ['./img/img/dongshan1.jpg',
+                './img/img/dongshan2.jpg',
+                './img/img/dongshan3.jpg'],
+            
+            // 下面是拼豆的分类
+            '鬼灭之刃': ['./img/img/pindou-kimetsu.jpg'],
+            '怪奇物语': ['./img/img/pindou-stranger.jpg'],
+            '三丽鸥雪糕': ['./img/img/pindou-sanrio.jpg'],
+            '孙恩盛': ['./img/img/pindou-sunensheng.jpg'],
+            '其他': ['./img/img/pindou-other.jpg'],
+            
+            // 下面是做饭的分类
+            '牛肉': [],
+            '猪肉': [],
+            '鱼': [],
+            '鸡肉': [],
+            '蔬菜': []
+        };
+        // 🌟🌟🌟【连线游戏结束】🌟🌟🌟
+
+
+        // ==== 下面是相册的魔法大脑 ====
+        const modal = document.getElementById('galleryModal');
+        const titleEl = document.getElementById('galleryTitle');
+        const imageContainer = document.getElementById('imageContainer');
+
+        // 将鼠标的上下滚动转换成左右滚动
+        imageContainer.addEventListener('wheel', (evt) => {
+            if (evt.deltaY !== 0) {
+                evt.preventDefault(); 
+                imageContainer.scrollLeft += evt.deltaY * 2; 
+            }
+        });
+
+        // 支持鼠标【按住拖拽】滑动图片
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        imageContainer.addEventListener('mousedown', (e) => {
+            isDown = true;
+            imageContainer.style.cursor = 'grabbing';
+            startX = e.pageX - imageContainer.offsetLeft;
+            scrollLeft = imageContainer.scrollLeft;
+        });
+        imageContainer.addEventListener('mouseleave', () => {
+            isDown = false;
+            imageContainer.style.cursor = 'default';
+        });
+        imageContainer.addEventListener('mouseup', () => {
+            isDown = false;
+            imageContainer.style.cursor = 'default';
+        });
+        imageContainer.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault(); 
+            const x = e.pageX - imageContainer.offsetLeft;
+            const walk = (x - startX) * 1.5; 
+            imageContainer.scrollLeft = scrollLeft - walk;
+        });
+
+        // 🟢 改造后的打开画廊函数：接收第二个参数用来判断主题
+        function openGallery(tagName, theme = 'default') {
+            titleEl.textContent = tagName;
+            imageContainer.innerHTML = '';
+            
+            // 魔法：根据传进来的 theme，给弹窗切换不同的主题衣服
+            modal.classList.remove('theme-default', 'theme-pindou');
+            modal.classList.add(`theme-${theme}`);
+
+            const images = photoData[tagName] || [];
+
+            const isPindouTheme = theme === 'pindou';
+
+            // 只调整拼豆主题的图片位置：让图片居中进入白色条纹框内部
+            imageContainer.style.justifyContent = isPindouTheme ? 'center' : '';
+            imageContainer.style.paddingLeft = isPindouTheme ? '0' : '';
+            imageContainer.style.paddingRight = isPindouTheme ? '0' : '';
+
+            if (images.length === 0) {
+                imageContainer.innerHTML = '<div class="w-full text-center hint-text opacity-70">这里还没有上传照片哦~快去代码里加吧！</div>';
+            } else {
+                images.forEach(imgUrl => {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = isPindouTheme
+                        ? 'snap-center shrink-0 w-[82vw] md:w-[62vw] lg:w-[700px] h-[74vh] md:h-[84vh] flex items-center justify-center p-4'
+                        : 'snap-center shrink-0 w-[80vw] md:w-[60vw] lg:w-[800px] h-[60vh] md:h-[70vh] flex items-center justify-center';
+                    const img = document.createElement('img');
+                    img.src = imgUrl;
+                    img.className = isPindouTheme
+                        ? 'max-w-full max-h-full rounded-xl object-contain bg-white/70 border border-black/20 p-4 shadow-lg select-none'
+                        : 'max-w-full max-h-full rounded-lg shadow-2xl object-contain bg-black/50 select-none';
+                    img.draggable = false; 
+                    wrapper.appendChild(img);
+                    imageContainer.appendChild(wrapper);
+                });
+            }
+            modal.classList.remove('hidden');
+            setTimeout(() => { modal.classList.remove('opacity-0'); modal.classList.add('opacity-100'); }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGallery() {
+            modal.classList.remove('opacity-100'); modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                imageContainer.style.justifyContent = '';
+                imageContainer.style.paddingLeft = '';
+                imageContainer.style.paddingRight = '';
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+
+        // ==== 下面是你原本的聊天大脑 ====
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const CHAT_API_URL = '';
+
+        async function getBotReply(userText) {
+            const url = typeof CHAT_API_URL === 'string' && CHAT_API_URL.trim();
+            if (!url) { return generateBotReply(userText); }
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: userText }),
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) { throw new Error(data.error || res.statusText || String(res.status)); }
+                const reply = data.reply ?? data.text;
+                if (typeof reply === 'string' && reply.trim()) { return reply.trim(); }
+                throw new Error('响应中需包含非空 reply 或 text 字段');
+            } catch (err) {
+                console.warn('[CHAT_API]', err);
+                return '【接口暂不可用】' + err.message + '\n\n（以下为本地演示回复）\n' + generateBotReply(userText);
+            }
+        }
+
+        async function handleSend() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            appendUserMessage(text);
+            chatInput.value = '';
+            const reply = await getBotReply(text);
+            appendBotMessage(reply);
+        }
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') { handleSend(); }
+        }
+
+        function sendPresetMessage(text) {
+            chatInput.value = text;
+            handleSend();
+        }
+
+        function appendUserMessage(text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex gap-4 max-w-[90%] self-end flex-row-reverse';
+            const av = document.createElement('div');
+            av.className = 'w-10 h-10 rounded-full bg-[#0ea5e9] text-white flex items-center justify-center font-bold shadow-sm flex-shrink-0';
+            av.textContent = 'U';
+            const bubble = document.createElement('div');
+            bubble.className = 'bg-[#0ea5e9] text-white p-4 rounded-2xl rounded-tr-none text-[15px] leading-relaxed shadow-sm';
+            bubble.textContent = text;
+            msgDiv.appendChild(av);
+            msgDiv.appendChild(bubble);
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function appendBotMessage(text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex gap-4 max-w-[90%]';
+            const img = document.createElement('img');
+            img.src = 'avatar-pixel.png';
+            img.alt = '';
+            img.className = 'w-10 h-10 rounded-full object-cover shadow-sm flex-shrink-0 border border-slate-100 bg-white';
+            const bubble = document.createElement('div');
+            bubble.className = 'bg-[#f8fafc] text-slate-700 p-4 rounded-2xl rounded-tl-none text-[15px] leading-relaxed shadow-sm border border-slate-50 whitespace-pre-line';
+            bubble.textContent = text;
+            msgDiv.appendChild(img);
+            msgDiv.appendChild(bubble);
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function generateBotReply(userText) {
+            const text = userText.trim();
+            if (/主页|网站|页面|怎么弄|有什么用|干嘛/.test(text)) {
+                return "个人主页用来集中展示「我是谁、在做什么」；聊天区是简易模拟回复，以后可以接成真正的智能分身。";
+            }
+            if (/以后|打算|未来|目标/.test(text)) {
+                return "没想好，现在先学学ai不做电子文盲，你呢，打算做什么？";
+            }
+            if (/做什么|在干嘛|近况|忙什么|现在/.test(text)) {
+                return "最近在搭自己的个人主页、整理作品集，同时也在整理作品和拓宽技能。";
+            }
+            return "我这边还是简单模拟～你可以试试问：在做什么、以后打算，或者主页有什么用。";
+        }
+    </script>
+</body>
+</html>
